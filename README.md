@@ -50,12 +50,12 @@ The tuned Decision Tree achieved the highest CV mean (82.31%) and lowest standar
 ## Day 4 – Model Results
 
 | Model | CV RMSE Mean | CV RMSE Std | Test RMSE | Test MAE | Test R² |
-|---|---:|---:|---:|---:|---:|
-| Linear Regression | 0.6743 | 0.0156 | — | — | — |
-| Ridge Regression | 0.6743 | 0.0156 | — | — | — |
-| Random Forest | 0.5133 | 0.0112 | — | — | — |
-| HistGradientBoosting (Baseline) | 0.4706 | 0.0100 | — | — | — |
-| **HistGradientBoosting (Tuned)** | **0.4621** | **0.0093** | **0.4496** | **0.2983** | **0.8457** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Linear Regression | 0.6743 | 0.0156 | 0.6738 | 0.4874 | 0.6535 |
+| Ridge Regression | 0.6743 | 0.0156 | 0.6738 | 0.4874 | 0.6535 |
+| Random Forest | 0.5133 | 0.0112 | 0.5049 | 0.3290 | 0.8055 |
+| HistGradientBoosting (Baseline) | 0.4706 | 0.0100 | 0.4621 | 0.3088 | 0.8371 |
+| HistGradientBoosting (Tuned) | 0.4621 | 0.0093 | 0.4496 | 0.2983 | 0.8457 |
 
 **Final Model:** Tuned HistGradientBoostingRegressor.
 
