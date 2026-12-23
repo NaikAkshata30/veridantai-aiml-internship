@@ -2,3 +2,6 @@
 __pycache__/
 .ipynb_checkpoints/
 housing_model.joblib
+
+day06_spam_classifier/__pycache__/
+day06_spam_classifier/data/*.zip
