@@ -1,6 +1,6 @@
 
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 import joblib
 import os
 
@@ -13,7 +13,7 @@ model = joblib.load(MODEL_PATH)
 
 
 class MessageInput(BaseModel):
-    message: str
+    message: str = Field(min_length=1)
 
 
 @app.get("/")

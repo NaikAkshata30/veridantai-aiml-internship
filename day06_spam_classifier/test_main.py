@@ -36,8 +36,7 @@ def test_empty_message():
         "/classify",
         json={"message": ""}
     )
-    assert response.status_code == 200
-    assert response.json()["prediction"] in ["ham", "spam"]
+    assert response.status_code == 422
 
 
 def test_missing_message():
