@@ -1,0 +1,63 @@
+
+[
+  {
+    "id": "R1",
+    "text": "Senior Python Backend Engineer with 5 years experience building REST APIs using FastAPI, Django, and PostgreSQL. Skilled in Docker, Redis caching, SQL query optimization, and microservices architecture."
+  },
+  {
+    "id": "R2",
+    "text": "Software Developer specializing in Java, Spring Boot, and RESTful web services. Experience with MySQL, Kafka event streaming, unit testing with JUnit, and AWS EC2 deployment."
+  },
+  {
+    "id": "R3",
+    "text": "Backend Python Developer focused on asynchronous APIs with FastAPI, SQLAlchemy, and Celery task queues. Familiar with Linux, Git, pytest, and relational database schema design."
+  },
+  {
+    "id": "R4",
+    "text": "Node.js and Express backend engineer building scalable GraphQL and REST APIs. Proficient in MongoDB, PostgreSQL, JWT authentication, and server-side performance tuning."
+  },
+  {
+    "id": "R5",
+    "text": "Data Scientist experienced in Python, pandas, scikit-learn, and NLP text classification. Built TF-IDF search pipelines, predictive churn models, and SQL data extraction workflows."
+  },
+  {
+    "id": "R6",
+    "text": "Machine Learning Engineer skilled in Python, PyTorch, TensorFlow, deep learning, and NLP. Deployed transformer models using Docker and FastAPI inference endpoints."
+  },
+  {
+    "id": "R7",
+    "text": "Data Analyst proficient in SQL, Python, pandas, Tableau, and A/B testing. Strong background in statistical analysis, KPI dashboards, and cleaning large datasets."
+  },
+  {
+    "id": "R8",
+    "text": "Applied AI Researcher working on natural language processing, embeddings, cosine similarity search, and recommendation systems using Python, NumPy, PyTorch, and scikit-learn."
+  },
+  {
+    "id": "R9",
+    "text": "Frontend Engineer with 4 years building responsive single-page applications in React, TypeScript, Next.js, and Tailwind CSS. Experienced with Redux state management and REST API integration."
+  },
+  {
+    "id": "R10",
+    "text": "UI/UX Frontend Developer skilled in HTML5, CSS3, JavaScript ES6, Vue.js, and accessibility standards. Built reusable component libraries and Figma-to-code prototypes."
+  },
+  {
+    "id": "R11",
+    "text": "Full Stack Web Developer working primarily with React, TypeScript, Node.js, and CSS modules. Focused on frontend web performance, Jest testing, and modern browser APIs."
+  },
+  {
+    "id": "R12",
+    "text": "Angular Frontend Developer experienced in RxJS, TypeScript, SCSS, and enterprise dashboard interfaces. Integrated frontend views with backend REST endpoints."
+  },
+  {
+    "id": "R13",
+    "text": "DevOps Engineer specializing in AWS, Kubernetes, Docker, and Terraform infrastructure as code. Built automated CI/CD pipelines using GitHub Actions and Jenkins."
+  },
+  {
+    "id": "R14",
+    "text": "Site Reliability Engineer skilled in Linux administration, Prometheus monitoring, Grafana, Docker containers, and Python automation scripting for cloud deployments."
+  },
+  {
+    "id": "R15",
+    "text": "Cloud Infrastructure Specialist experienced with Azure, Kubernetes clusters, Helm charts, Bash scripting, and network security compliance."
+  }
+]
