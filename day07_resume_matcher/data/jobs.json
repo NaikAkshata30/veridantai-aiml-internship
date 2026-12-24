@@ -1,0 +1,28 @@
+
+[
+  {
+    "id": "J1",
+    "title": "Python Backend Engineer",
+    "text": "Looking for a Python Backend Engineer to build scalable REST APIs using Python, FastAPI, Django, PostgreSQL, Docker, Redis, SQL optimization, pytest, and microservices. Experience with backend development is required."
+  },
+  {
+    "id": "J2",
+    "title": "NLP Data Scientist",
+    "text": "Seeking a Data Scientist with Python, scikit-learn, pandas, NumPy, NLP, TF-IDF, text classification, cosine similarity, SQL, and machine learning experience."
+  },
+  {
+    "id": "J3",
+    "title": "React Frontend Developer",
+    "text": "Hiring a Frontend Developer proficient in React, TypeScript, JavaScript, CSS, responsive UI design, REST API integration, Next.js, and Redux."
+  },
+  {
+    "id": "J4",
+    "title": "Cloud DevOps Engineer",
+    "text": "Need a DevOps Engineer skilled in AWS, Docker, Kubernetes, Terraform, CI/CD pipelines, GitHub Actions, Jenkins, Linux, and cloud monitoring."
+  },
+  {
+    "id": "J5",
+    "title": "Machine Learning Deployment Engineer",
+    "text": "Looking for an ML Engineer to deploy Python, PyTorch, TensorFlow, and NLP models into production using FastAPI, Docker, and model deployment pipelines."
+  }
+]
