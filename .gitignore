@@ -5,3 +5,10 @@ housing_model.joblib
 
 day06_spam_classifier/__pycache__/
 day06_spam_classifier/data/*.zip
+
+# Day 8 - Semantic Resume Matcher
+day08_semantic_matcher/__pycache__/
+day08_semantic_matcher/.pytest_cache/
+day08_semantic_matcher/models/
+*.safetensors
+*.bin
