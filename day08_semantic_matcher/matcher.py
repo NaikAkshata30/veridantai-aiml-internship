@@ -53,6 +53,12 @@ def get_scores(
         job_tfidf, resume_tfidf
     )[0]
 
+    # Return immediately for TF-IDF.
+    # No sentence embedding is generated for this method.
+    if method == "tfidf":
+        return tfidf_scores
+
+    # Generate job embedding only when required.
     job_embedding = embedding_model.encode(
         [job_text],
         convert_to_numpy=True,
@@ -62,9 +68,6 @@ def get_scores(
     embedding_scores = cosine_similarity(
         job_embedding, resume_embeddings
     )[0]
-
-    if method == "tfidf":
-        return tfidf_scores
 
     if method == "embedding":
         return embedding_scores
@@ -76,6 +79,7 @@ def get_scores(
         )
 
     raise ValueError("Invalid matching method")
+
 
 
 def match_job(

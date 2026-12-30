@@ -81,7 +81,7 @@ Precision@3 = \frac{\text{Relevant resumes in top 3}}{3}
 
 **Overall Precision@3: 0.667 (66.7%)**
 
-The relevance labels were manually prepared before running the matching algorithm. Detailed results and incorrect ranking analysis are documented in `evaluation.md.md`.
+The relevance labels were manually prepared before running the matching algorithm. Detailed results and incorrect ranking analysis are documented in `evaluation.md`.
 
 ## Fairness and Bias Considerations
 

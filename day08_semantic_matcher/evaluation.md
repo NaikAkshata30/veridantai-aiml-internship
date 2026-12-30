@@ -59,6 +59,16 @@ Precision@3 is used to evaluate the top three resume recommendations for each jo
 5. Sentence embeddings identified some semantically similar resumes that used different wording.
 6. The hybrid approach combines lexical and semantic similarity, but its performance depends on the selected weight.
 
+
+### Why J5 drops at Hybrid Weight 0.75
+
+For J5 (Machine Learning Deployment Engineer), Precision@3 decreases from 0.667 to 0.333 when the TF-IDF weight increases to 0.75.
+
+At this weight, lexical similarity has a stronger influence than semantic similarity. R13, a Cloud DevOps profile, enters the top three because it shares terms such as Docker and deployment with the job description. However, it does not have the specific machine learning model deployment experience required by J5.
+
+This illustrates how greater emphasis on keyword overlap can favour profiles with related infrastructure terminology over candidates with more relevant ML deployment experience.
+
+
 ## 6. Limitations
 
 - The dataset contains only 20 synthetic resumes and 5 synthetic job descriptions.
