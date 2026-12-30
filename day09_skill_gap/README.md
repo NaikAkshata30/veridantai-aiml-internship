@@ -29,7 +29,7 @@ The project also exposes a REST API using FastAPI, allowing users to request ski
 - Manual evaluation using 10 labelled resumes.
 - Precision and recall evaluation.
 - FastAPI endpoint for skill-gap analysis.
-- Automated API testing using Pytest.
+- Automated API and skill-extraction testing using Pytest.
 
 ## Technologies Used
 
@@ -55,9 +55,16 @@ day09_skill_gap/
 │   └── manual_labels.json
 │
 ├── tests/
-│   └── test_api.py
+│   ├── test_api.py
+│   └── test_skill_extractor.py
 │
 ├── screenshots/
+│   ├── swagger_api_overview.png
+│   ├── skill_gap_api_success.png
+│   ├── unknown_job_404.png
+│   ├── unknown_resume_404.png
+│   ├── no_matching_skills_200.png
+│   └── pytest_results.png
 │
 ├── skill_extractor.py
 ├── skill_gap.py
@@ -234,9 +241,11 @@ See [`evaluation.md`](evaluation.md) for detailed evaluation results and extract
 
 ## Automated Testing
 
-The API was tested using Pytest.
+The project includes automated tests for both the FastAPI endpoints and the skill extraction functionality using Pytest.
 
-Run the tests from the repository root:
+### Running the Tests
+
+Run the following command from the repository root:
 
 ```bash
 python -m pytest -v day09_skill_gap/tests
@@ -244,16 +253,33 @@ python -m pytest -v day09_skill_gap/tests
 
 ### Test Results
 
-**6 tests passed successfully.**
+**15 automated tests passed successfully.**
 
-| Test Case | Expected Result | Status |
-|---|---|---|
-| Successful skill-gap request | HTTP 200 | PASS |
-| Unknown job ID | HTTP 404 | PASS |
-| Unknown resume ID | HTTP 404 | PASS |
-| Resume with no matching skills | HTTP 200, 0% coverage | PASS |
-| Missing job ID | HTTP 422 | PASS |
-| Missing resume ID | HTTP 422 | PASS |
+| Test Category | Test Case | Expected Result | Status |
+|---|---|---|---|
+| API | Successful skill-gap request | HTTP 200 | PASS |
+| API | Unknown job ID | HTTP 404 | PASS |
+| API | Unknown resume ID | HTTP 404 | PASS |
+| API | Resume with no matching skills | HTTP 200, 0% coverage | PASS |
+| API | Missing job ID | HTTP 422 | PASS |
+| API | Missing resume ID | HTTP 422 | PASS |
+| Skill Extraction | Detects C programming | C detected | PASS |
+| Skill Extraction | Distinguishes C, C++ and C# | Correct identification | PASS |
+| Skill Extraction | Detects R language | R detected | PASS |
+| Skill Extraction | Does not detect ordinary R | No false detection | PASS |
+| Skill Extraction | Distinguishes Node.js and JavaScript | Correct identification | PASS |
+| Skill Extraction | Does not detect Go in ordinary words | No false detection | PASS |
+| Skill Extraction | Detects Golang | Go detected | PASS |
+| Skill Extraction | Handles empty text | Empty list returned | PASS |
+| Skill Extraction | Handles non-string input | Empty list returned | PASS |
+
+### Testing Summary
+
+- **API tests:** 6 passed
+- **Skill extraction tests:** 9 passed
+- **Total:** 15 passed
+
+All 15 automated tests passed successfully, validating API responses, error handling, skill extraction, and edge-case handling.
 
 ## Screenshots
 
@@ -269,14 +295,26 @@ Example of a successful API request showing 90% skill coverage.
 
 ![Successful Skill Gap API Response](screenshots/skill_gap_api_success.png)
 
-### 3. Resume with No Matching Skills
+### 3. Unknown Job ID
+
+Demonstrates the API's handling of an invalid job identifier.
+
+![Unknown Job ID](screenshots/unknown_job_404.png)
+
+### 4. Unknown Resume ID
+
+Demonstrates the API's handling of an invalid resume identifier.
+
+![Unknown Resume ID](screenshots/unknown_resume_404.png)
+
+### 5. Resume with No Matching Skills
 
 Demonstrates how the system handles a valid resume with no matching required skills.
 
 ![No Matching Skills Response](screenshots/no_matching_skills_200.png)
 
-### 4. Automated Test Results
+### 6. Automated Test Results
 
-All six automated API tests passing.
+All 15 automated API and skill-extraction tests passing.
 
 ![Pytest Results](screenshots/pytest_results.png)
