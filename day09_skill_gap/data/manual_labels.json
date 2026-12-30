@@ -1,0 +1,85 @@
+
+{
+  "R1": [
+    "Python",
+    "REST API",
+    "FastAPI",
+    "Django",
+    "PostgreSQL",
+    "Docker",
+    "Redis",
+    "Microservices",
+    "SQL"
+  ],
+  "R2": [
+    "Java",
+    "REST API",
+    "MySQL",
+    "Kafka",
+    "JUnit",
+    "AWS"
+  ],
+  "R3": [
+    "Python",
+    "FastAPI",
+    "SQLAlchemy",
+    "Celery",
+    "Linux",
+    "Git",
+    "pytest"
+  ],
+  "R4": [
+    "Node.js",
+    "Express",
+    "GraphQL",
+    "REST API",
+    "MongoDB",
+    "PostgreSQL"
+  ],
+  "R5": [
+    "Python",
+    "Pandas",
+    "scikit-learn",
+    "NLP",
+    "Text Classification",
+    "TF-IDF",
+    "SQL"
+  ],
+  "R6": [
+    "Python",
+    "PyTorch",
+    "TensorFlow",
+    "NLP",
+    "Docker",
+    "Machine Learning",
+    "FastAPI"
+  ],
+  "R7": [
+    "SQL",
+    "Python",
+    "Pandas",
+    "Tableau"
+  ],
+  "R8": [
+    "NLP",
+    "Python",
+    "NumPy",
+    "PyTorch",
+    "Cosine Similarity",
+    "scikit-learn"
+  ],
+  "R9": [
+    "React",
+    "TypeScript",
+    "Next.js",
+    "CSS",
+    "Redux",
+    "REST API"
+  ],
+  "R10": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Vue.js"
+  ]
+}
