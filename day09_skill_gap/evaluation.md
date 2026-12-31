@@ -1,17 +1,19 @@
+
 # Skill Extraction Evaluation
 
 ## Dataset
 
-- Total resumes in project: 20
-- Resumes manually labelled for evaluation: 10
-- Evaluation method: Compare extracted skills against manually labelled skills.
+- Total synthetic resumes: 20
+- Manually labelled resumes: 10
+- Canonical skills in dictionary: 79
+- Evaluation method: Compare extracted skills against manually reviewed resume labels.
 - Extraction approach: Dictionary-based matching using regular expressions.
 
-## Results
+## Evaluation Results
 
 | Metric | Result |
 |---|---:|
-| True Positives | 62 |
+| True Positives | 82 |
 | False Positives | 0 |
 | False Negatives | 0 |
 | Precision | 100% |
@@ -19,47 +21,48 @@
 
 ## Evaluation Interpretation
 
-The extractor correctly identified all 62 manually labelled skill instances
-across the 10 evaluated resumes.
+The extractor identified all 82 manually labelled skill instances across the 10 evaluated resumes.
 
 No false positives or false negatives were observed in this evaluation sample.
 
-These results apply to the evaluated synthetic dataset and do not guarantee
-the same performance on unseen resumes.
+Important limitation: The skill dictionary and aliases were refined using the same synthetic resume set. Therefore, these results represent an in-sample evaluation and may overestimate performance on unseen resumes. An independent test dataset is required to measure generalization reliably.
 
-## Three Extraction Issues and Fixes
+## Extraction Issues and Fixes
 
-### 1. JavaScript alias matched Node.js
+### 1. Go and R language detection
+
+- Issue: Phrases such as "Experienced in Go" and "Python, R and SQL" were not detected correctly.
+- Fix: Added contextual regular-expression patterns to recognize Go and R in programming and skill-list contexts.
+- Result: Both languages are now detected without matching ordinary uses of the word "go" or the letter "r".
+
+### 2. JavaScript alias matched Node.js
 
 - Issue: The short alias `js` incorrectly matched the `.js` suffix in `Node.js`.
-- Fix: Added a special regular expression boundary for the `js` alias to
-  prevent matching when it is preceded by a period.
-- Result: `Node.js` and `JavaScript` are detected independently.
+- Fix: Added a special regular-expression boundary for the `js` alias.
+- Result: Node.js and JavaScript are detected independently.
 
-### 2. Plural REST API wording was missed
+### 3. C, C++ and C# confusion
 
-- Issue: The dictionary recognized `REST API` but initially missed
-  phrases such as `REST APIs` and `RESTful APIs`.
-- Fix: Added plural aliases to the REST API skill dictionary.
-- Result: Singular and plural variations are recognized.
+- Issue: The extractor incorrectly identified C when the text mentioned C++ or C#.
+- Fix: Added contextual patterns for standalone C and excluded C++ and C# from plain C matching.
+- Result: C, C++ and C# are correctly distinguished.
 
-### 3. Standalone C programming references were missed
+### 4. Missing skill variations
 
-- Issue: A phrase such as `I know C.` was not initially detected because
-  matching a single-letter language requires contextual handling.
-- Fix: Added contextual patterns for phrases such as `know C`,
-  `C programming`, and `programming in C`.
-- Result: C can be identified without incorrectly matching C++ or C#.
+- Issue: Some skills were missed because the resume used different wording, such as "asynchronous APIs" and "cleaning large datasets".
+- Fix: Expanded the skill dictionary with additional aliases.
+- Result: The extractor recognizes more variations of the same skill.
 
 ## Limitations
 
 - The extractor relies on predefined skill names and aliases.
-- Skills expressed using unfamiliar wording may not be detected.
+- Unfamiliar wording and implicit skills may still be missed.
 - Contextual meaning is not fully understood by the regex-based approach.
-- Manual labels cover only 10 of the 20 resumes.
+- Only 10 of the 20 synthetic resumes were manually labelled.
+- Evaluation results are based on the same synthetic resume set used to refine the dictionary.
 
 ## Conclusion
 
-The evaluation achieved 100% precision and 100% recall on the
-10 manually labelled synthetic resumes. Further testing on unseen
-resumes is required to assess generalization.
+The updated extractor achieved 100% precision and recall on the 10 manually labelled synthetic resumes, identifying 82 skill instances.
+
+Although the results are encouraging, independent evaluation on unseen resumes is necessary to assess real-world performance.

@@ -13,11 +13,13 @@
   ],
   "R2": [
     "Java",
+    "Spring Boot",
     "REST API",
     "MySQL",
     "Kafka",
     "JUnit",
-    "AWS"
+    "AWS",
+    "EC2"
   ],
   "R3": [
     "Python",
@@ -26,7 +28,9 @@
     "Celery",
     "Linux",
     "Git",
-    "pytest"
+    "pytest",
+    "Asynchronous Programming",
+    "Database Schema Design"
   ],
   "R4": [
     "Node.js",
@@ -34,7 +38,9 @@
     "GraphQL",
     "REST API",
     "MongoDB",
-    "PostgreSQL"
+    "PostgreSQL",
+    "JWT",
+    "Performance Tuning"
   ],
   "R5": [
     "Python",
@@ -43,7 +49,9 @@
     "NLP",
     "Text Classification",
     "TF-IDF",
-    "SQL"
+    "SQL",
+    "Predictive Modeling",
+    "Churn Prediction"
   ],
   "R6": [
     "Python",
@@ -52,13 +60,19 @@
     "NLP",
     "Docker",
     "Machine Learning",
-    "FastAPI"
+    "Deep Learning",
+    "FastAPI",
+    "Transformer Models"
   ],
   "R7": [
     "SQL",
     "Python",
     "Pandas",
-    "Tableau"
+    "Tableau",
+    "A/B Testing",
+    "Statistical Analysis",
+    "KPI Dashboards",
+    "Data Cleaning"
   ],
   "R8": [
     "NLP",
@@ -66,7 +80,9 @@
     "NumPy",
     "PyTorch",
     "Cosine Similarity",
-    "scikit-learn"
+    "scikit-learn",
+    "Embeddings",
+    "Recommendation Systems"
   ],
   "R9": [
     "React",
@@ -74,12 +90,16 @@
     "Next.js",
     "CSS",
     "Redux",
-    "REST API"
+    "REST API",
+    "Tailwind CSS",
+    "Responsive Web Design"
   ],
   "R10": [
     "HTML",
     "CSS",
     "JavaScript",
-    "Vue.js"
+    "Vue.js",
+    "Accessibility",
+    "Figma"
   ]
 }

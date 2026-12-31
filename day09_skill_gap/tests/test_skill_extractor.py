@@ -40,3 +40,21 @@ def test_empty_text_returns_empty_list():
 
 def test_non_string_input_returns_empty_list():
     assert extract_skills(None) == []
+    
+def test_detects_go_in_experienced_in_go():
+    assert "Go" in extract_skills("Experienced in Go.")
+
+
+def test_detects_go_in_experience_with_go():
+    assert "Go" in extract_skills("Experience with Go.")
+
+
+def test_detects_r_in_comma_separated_skill_list():
+    skills = extract_skills("Python, R and SQL.")
+    assert "Python" in skills
+    assert "R" in skills
+    assert "SQL" in skills
+
+
+def test_does_not_detect_go_in_ordinary_sentence():
+    assert "Go" not in extract_skills("I am going to work on this project.")

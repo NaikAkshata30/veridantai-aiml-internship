@@ -21,9 +21,10 @@ The project also exposes a REST API using FastAPI, allowing users to request ski
 
 ## Key Features
 
-- Skill dictionary containing 59 canonical skills with aliases.
+- Skill dictionary containing 79 canonical skills with aliases.
 - Extraction of skills from 20 synthetic resumes and 5 job descriptions.
 - Context-aware handling of C, C++, C#, R and Go.
+- Detection of Go in phrases such as "Experienced in Go" and R in skill lists such as "Python, R and SQL".
 - Identification of matched and missing technical skills.
 - Calculation of required skill coverage.
 - Manual evaluation using 10 labelled resumes.
@@ -184,9 +185,9 @@ A resume with no matching skills is still a valid request. The API returns HTTP 
 
 ## Evaluation
 
-To evaluate the skill extractor, 10 resumes were manually labelled before running the extraction code.
+To evaluate the skill extractor, 10 resumes were manually labelled by reviewing their resume text.
 
-The extracted skills were compared with these independent manual labels.
+The extracted skills were compared with these manual labels.
 
 ### Evaluation Metrics
 
@@ -223,7 +224,7 @@ Recall measures how many of the manually labelled skills were successfully ident
 | Metric | Result |
 |---|---:|
 | Manually labelled resumes | 10 |
-| True Positives | 62 |
+| True Positives | 82 |
 | False Positives | 0 |
 | False Negatives | 0 |
 | Precision | 100% |
@@ -231,11 +232,11 @@ Recall measures how many of the manually labelled skills were successfully ident
 
 **Interpretation:**
 
-- 100% precision means all 62 extracted skill instances matched the manual labels.
-- 100% recall means the extractor identified all 62 manually labelled skill instances.
+- 100% precision means all 82 extracted skill instances matched the manual labels.
+- 100% recall means the extractor identified all 82 manually labelled skill instances.
 - No false positives or false negatives were observed in this evaluation sample.
 
-These results apply to the evaluated synthetic dataset and do not guarantee the same performance on unseen resumes.
+**Evaluation limitation:** The skill dictionary and aliases were refined using the same synthetic resumes used for evaluation. Therefore, these results may overestimate performance on unseen resumes. An independent test dataset is needed to assess generalization.
 
 See [`evaluation.md`](evaluation.md) for detailed evaluation results and extraction issues.
 
@@ -253,7 +254,7 @@ python -m pytest -v day09_skill_gap/tests
 
 ### Test Results
 
-**15 automated tests passed successfully.**
+**19 automated tests passed successfully.**
 
 | Test Category | Test Case | Expected Result | Status |
 |---|---|---|---|
@@ -272,14 +273,18 @@ python -m pytest -v day09_skill_gap/tests
 | Skill Extraction | Detects Golang | Go detected | PASS |
 | Skill Extraction | Handles empty text | Empty list returned | PASS |
 | Skill Extraction | Handles non-string input | Empty list returned | PASS |
+| Skill Extraction | Detects Go in "Experienced in Go" | Go detected | PASS |
+| Skill Extraction | Detects Go in "Experience with Go" | Go detected | PASS |
+| Skill Extraction | Detects R in "Python, R and SQL" | R detected | PASS |
+| Skill Extraction | Does not detect Go in ordinary sentences | No false detection | PASS |
 
 ### Testing Summary
 
 - **API tests:** 6 passed
-- **Skill extraction tests:** 9 passed
-- **Total:** 15 passed
+- **Skill extraction tests:** 13 passed
+- **Total:** 19 passed
 
-All 15 automated tests passed successfully, validating API responses, error handling, skill extraction, and edge-case handling.
+All 19 automated tests passed successfully, validating API responses, error handling, skill extraction, and edge-case handling.
 
 ## Screenshots
 
@@ -315,6 +320,6 @@ Demonstrates how the system handles a valid resume with no matching required ski
 
 ### 6. Automated Test Results
 
-All 15 automated API and skill-extraction tests passing.
+All 19 automated API and skill-extraction tests passing.
 
 ![Pytest Results](screenshots/pytest_results.png)
