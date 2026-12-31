@@ -12,3 +12,12 @@ day08_semantic_matcher/.pytest_cache/
 day08_semantic_matcher/models/
 *.safetensors
 *.bin
+
+.venv/
+venv/
+models/
+.cache/
+*.joblib
+*.pkl
+*.safetensors
+*.onnx
